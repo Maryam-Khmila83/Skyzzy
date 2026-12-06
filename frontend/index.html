@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#eee7ff">
+    <meta name="description" content="Skyzzy — real weather, fake attitude.">
+
+    <title>Skyzzy ☁️ — Weather Mood</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Skyzzy">
+</head>
+
+<body>
+
+    <main class="page">
+
+        <!-- DECORATIVE BACKGROUND -->
+        <div class="background-doodles" aria-hidden="true">
+            <span>✦</span>
+            <span>☁</span>
+            <span>✳</span>
+            <span>⚡</span>
+            <span>★</span>
+            <span>?!</span>
+        </div>
+
+        <!-- MAIN SCRAPBOOK PANEL -->
+        <section class="scrapbook">
+
+            <button
+                type="button"
+                id="theme-toggle"
+                class="theme-toggle"
+                aria-label="Switch to night theme"
+            >
+                🌙
+            </button>
+
+            <!-- HERO -->
+            <header class="hero">
+
+                <div class="hero-title">
+                    <span class="crown">♛</span>
+
+                    <p class="hero-small">THE SKY IS IN A MOOD...</p>
+
+                    <h1>
+                        WEATHER
+                        <span>MOOD</span>
+                    </h1>
+
+                    <p class="hero-tagline">
+                        The sky has issues, and apparently, so does its personality
+                    </p>
+                </div>
+
+                <div class="hero-mascot">
+                    <span class="hero-spark">✦</span>
+
+                    <img
+                        src="/icons/mascot/skyzzy-base.png"
+                        alt="Skyzzy cloud mascot"
+                    >
+
+                    <span class="hero-lightning">⚡</span>
+                </div>
+
+            </header>
+
+
+            <!-- CITY SEARCH -->
+            <section class="search-area">
+
+                <div class="search-section">
+
+                    <span class="search-icon">📍</span>
+
+                    <input
+                        type="text"
+                        id="city-input"
+                        placeholder="Enter a city... e.g. Tunis"
+                        aria-label="Enter a city name"
+                        autocomplete="off"
+                    >
+
+                    <button type="button" id="search-button">
+                        CHECK MY MOOD <span>✦</span>
+                    </button>
+
+                </div>
+
+                <p
+                    id="status-message"
+                    class="status-message"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+            </section>
+
+
+            <!-- WEATHER RESULTS -->
+            <section id="weather-results" class="results hidden">
+
+                <div class="result-paper">
+
+                    <!-- LEFT: CHARACTER POLAROID -->
+                    <div class="character-polaroid">
+
+                        <div class="polaroid-pin">♛</div>
+
+                        <div class="polaroid-picture">
+                            <img
+                                id="mascot-image"
+                                src="/icons/mascot/skyzzy-base.png"
+                                alt="Skyzzy weather character"
+                            >
+                        </div>
+
+                        <h2 id="polaroid-name">Skyzzy</h2>
+
+                        <span class="polaroid-caption">
+                            WANTED FOR EXCESSIVE DRAMA
+                        </span>
+
+                    </div>
+
+
+                    <!-- RIGHT: WEATHER + CHARACTER DETAILS -->
+                    <div class="result-details">
+
+                        <div id="weather-overview"></div>
+
+                        <div id="character-content"></div>
+
+                    </div>
+
+                    <span class="result-star star-one">✦</span>
+                    <span class="result-star star-two">✧</span>
+
+                </div>
+
+
+                <!-- BOTTOM ACTION -->
+                <div class="result-actions">
+
+                    <span class="mood-sticker">
+                        MOOD: <strong id="mood-label">UNKNOWN</strong>
+                    </span>
+
+                    <button type="button" id="try-another-city">
+                        ↻ TRY ANOTHER CITY
+                    </button>
+
+                    <span class="sunglasses-sticker">🕶️</span>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                <p>THE SKY HAS NO BUSINESS BEING THIS DRAMATIC.</p>
+
+                <p>
+                    Weather data by
+                    <a href="https://open-meteo.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Open-Meteo
+                    </a>
+                </p>
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

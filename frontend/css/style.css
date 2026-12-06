@@ -1,0 +1,1369 @@
+
+/* =========================================
+   SKYZZY — CHAOTIC SCRAPBOOK DESIGN
+   ========================================= */
+
+/* 1. DESIGN VARIABLES */
+
+:root {
+    --purple: #7136c5;
+    --purple-dark: #492080;
+    --purple-light: #c9a8f3;
+    --lavender: #e5d5ff;
+    --lavender-pale: #f1eaff;
+    --paper: #fffaf2;
+    --paper-dark: #f4e9dc;
+    --ink: #171321;
+    --yellow: #ffe45c;
+    --pink: #f6c6e7;
+    --muted: #756b80;
+    --outline: 3px solid var(--ink);
+    --hard-shadow: 7px 8px 0 var(--ink);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+
+    background-color: #c8a9f2;
+    background-color: #c8a9f2;
+    background-image:
+        radial-gradient(ellipse at 15% 20%, #f0dcff 0, transparent 35%),
+        radial-gradient(ellipse at 85% 70%, #a978df 0, transparent 40%),
+        repeating-linear-gradient(
+            45deg,
+            rgba(255,255,255,0.12) 0 2px,
+            transparent 2px 7px
+        );
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================
+   2. MAIN PAGE
+   ========================================= */
+
+.page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 20px 40px;
+    isolation: isolate;
+}
+
+.scrapbook {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 35px 38px 25px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 4% 12%, #a77be0 0 9%, transparent 10%),
+        radial-gradient(ellipse at 97% 25%, #b38be9 0 10%, transparent 11%),
+        radial-gradient(ellipse at 8% 88%, #a77be0 0 12%, transparent 13%),
+        radial-gradient(ellipse at 92% 92%, #b38be9 0 12%, transparent 13%),
+
+        /* Soft paper texture */
+        repeating-linear-gradient(
+            0deg,
+            rgba(105, 62, 153, 0.035) 0 1px,
+            transparent 1px 4px
+        ),
+
+        /* Main paper */
+        #e9d9ff;
+
+    border: 4px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 12px 13px 0 rgba(44, 25, 68, 0.35);
+}
+
+/* Decorative paper texture */
+
+.scrapbook::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        repeating-conic-gradient(
+            #7042a9 0% 25%,
+            #d8bafa 0% 50%
+        ) 0 0 / 34px 34px;
+
+    opacity: 0.17;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black 0%,
+            transparent 18%,
+            transparent 82%,
+            black 100%
+        );
+}
+
+/* Background doodles */
+
+.background-doodles {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.background-doodles span {
+    position: absolute;
+    color: var(--purple-dark);
+    font-size: 38px;
+    font-weight: 900;
+    opacity: 0.55;
+}
+
+.background-doodles span:nth-child(1) {
+    top: 12%;
+    left: 3%;
+    transform: rotate(-20deg);
+}
+
+.background-doodles span:nth-child(2) {
+    top: 35%;
+    right: 3%;
+    font-size: 65px;
+    transform: rotate(15deg);
+}
+
+.background-doodles span:nth-child(3) {
+    bottom: 18%;
+    left: 4%;
+    font-size: 55px;
+    transform: rotate(12deg);
+}
+
+.background-doodles span:nth-child(4) {
+    top: 65%;
+    right: 5%;
+    font-size: 60px;
+    transform: rotate(-12deg);
+}
+
+.background-doodles span:nth-child(5) {
+    bottom: 5%;
+    right: 20%;
+    transform: rotate(15deg);
+}
+
+.background-doodles span:nth-child(6) {
+    top: 8%;
+    right: 18%;
+    transform: rotate(10deg);
+}
+
+
+/* =========================================
+   3. HERO / WEATHER MOOD TITLE
+   ========================================= */
+
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 20px;
+    min-height: 290px;
+    padding: 5px 20px 25px;
+}
+
+.hero-title {
+    position: relative;
+    z-index: 2;
+    padding: 15px 0;
+}
+
+.hero-small {
+    display: inline-block;
+    padding: 7px 13px;
+    margin-bottom: 12px;
+
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 1000;
+    letter-spacing: 1.5px;
+    transform: rotate(-2deg);
+}
+
+.hero-title h1 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    color: var(--ink);
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: 0.82;
+    font-weight: 1000;
+    letter-spacing: -6px;
+    text-transform: uppercase;
+
+    transform: rotate(-3deg);
+    text-shadow:
+        3px 3px 0 #fff,
+        6px 7px 0 rgba(55, 27, 88, 0.25);
+}
+
+.hero-title h1 span {
+    margin-left: 50px;
+    margin-top: 10px;
+
+    color: var(--purple);
+    -webkit-text-stroke: 2px var(--ink);
+    text-shadow:
+        3px 3px 0 #fff,
+        6px 7px 0 rgba(55, 27, 88, 0.2);
+}
+
+.hero-tagline {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 8px 13px;
+
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 900;
+    transform: rotate(1deg);
+}
+
+.crown {
+    position: absolute;
+    top: -32px;
+    left: 15px;
+    z-index: 3;
+
+    color: var(--yellow);
+    font-size: 43px;
+    -webkit-text-stroke: 2px var(--ink);
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+
+/* Hero mascot */
+
+.hero-mascot {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 255px;
+
+    background: linear-gradient(145deg, #d4b7fa, #b48ae8);
+    border: var(--outline);
+    border-radius: 48% 45% 42% 48%;
+    box-shadow: var(--hard-shadow);
+
+    transform: rotate(3deg);
+}
+
+.hero-mascot::before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 75%;
+    border: 3px dashed rgba(73, 32, 128, 0.4);
+    border-radius: 50%;
+}
+
+.hero-mascot img {
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    max-height: 260px;
+    object-fit: contain;
+
+    filter: drop-shadow(0 9px 7px rgba(35, 20, 50, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.hero-mascot img:hover {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.hero-spark,
+.hero-lightning {
+    position: absolute;
+    z-index: 2;
+    font-size: 40px;
+    font-weight: 1000;
+}
+
+.hero-spark {
+    top: 5px;
+    left: 5px;
+    color: var(--yellow);
+}
+
+.hero-lightning {
+    right: 5px;
+    bottom: 0;
+    color: var(--yellow);
+    -webkit-text-stroke: 1px var(--ink);
+    transform: rotate(-10deg);
+}
+
+
+/* =========================================
+   4. SEARCH AREA
+   ========================================= */
+
+.search-area {
+    position: relative;
+    z-index: 3;
+    max-width: 900px;
+    margin: 12px auto 25px;
+}
+
+.search-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 9px 12px 9px 20px;
+
+    background: var(--paper);
+    border: 2px solid #bba2d7;
+    border-radius: 17px;
+
+    box-shadow: 5px 6px 0 rgba(63, 37, 92, 0.18);
+
+    transform: rotate(-0.7deg);
+    transition: transform 0.2s ease;
+}
+
+.search-section:focus-within {
+    transform: rotate(0deg) translateY(-3px);
+}
+
+.search-icon {
+    flex-shrink: 0;
+    font-size: 26px;
+}
+
+.search-section input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 15px 5px;
+
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.search-section input::placeholder {
+    color: #9b8da8;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.search-section button {
+    flex-shrink: 0;
+    padding: 16px 25px;
+
+    color: white;
+    background: linear-gradient(135deg, #7136c5, #54239d);
+
+    border: 2px solid var(--ink);
+    border-radius: 13px;
+    box-shadow: 4px 5px 0 var(--ink);
+
+    font-size: 15px;
+    font-weight: 1000;
+    letter-spacing: 0.5px;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-section button:hover {
+    transform: translate(-2px, -3px) rotate(-1deg);
+    box-shadow: 6px 7px 0 var(--ink);
+}
+
+.search-section button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 2px 0 var(--ink);
+}
+
+.search-section button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.search-section button span {
+    margin-left: 5px;
+    color: var(--yellow);
+}
+
+.status-message {
+    min-height: 26px;
+    margin: 18px auto 5px;
+    padding: 5px 12px;
+
+    color: var(--purple-dark);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+
+/* =========================================
+   5. WEATHER RESULTS
+   ========================================= */
+
+.results {
+    position: relative;
+    margin: 30px 0 15px;
+    animation: resultPop 0.6s ease both;
+}
+
+.result-paper {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 30px;
+
+    padding: 35px 30px;
+
+    background:
+        radial-gradient(circle at 90% 5%, #fff 0, transparent 30%),
+        var(--paper);
+
+    border: 2px solid #e2d6cb;
+    border-radius: 14px 20px 13px 18px;
+
+    box-shadow: 7px 9px 0 rgba(52, 30, 72, 0.22);
+
+    transform: rotate(-0.5deg);
+}
+
+/* Paper edge decoration */
+
+.result-paper::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px dashed rgba(117, 89, 139, 0.25);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   6. CHARACTER POLAROID
+   ========================================= */
+
+.character-polaroid {
+    position: relative;
+    z-index: 2;
+
+    padding: 13px 13px 20px;
+    align-self: center;
+
+    background: #fff;
+    border: 2px solid #d8cbdc;
+    border-radius: 7px;
+
+    box-shadow: 5px 7px 0 rgba(38, 25, 50, 0.2);
+
+    transform: rotate(-4deg);
+    transition: transform 0.3s ease;
+}
+
+.character-polaroid:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.polaroid-pin {
+    position: absolute;
+    z-index: 3;
+    top: -35px;
+    left: 30px;
+
+    color: var(--yellow);
+    font-size: 55px;
+    -webkit-text-stroke: 2px var(--ink);
+    transform: rotate(-12deg);
+}
+
+.polaroid-picture {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 245px;
+    padding: 10px;
+
+    background:
+        radial-gradient(circle at 30% 20%, #b990ee, transparent 45%),
+        linear-gradient(145deg, #a779df, #7745b9);
+
+    border: 2px solid #cbb4e4;
+    overflow: hidden;
+}
+
+.polaroid-picture img {
+    display: block;
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+
+    filter: drop-shadow(0 8px 7px rgba(35, 20, 50, 0.2));
+    animation: mascotAppear 0.6s ease both;
+}
+
+.character-polaroid h2 {
+    margin-top: 12px;
+
+    color: var(--ink);
+    text-align: center;
+
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 1000;
+    letter-spacing: -1px;
+}
+
+.polaroid-caption {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--purple-dark);
+    text-align: center;
+
+    font-size: 9px;
+    font-weight: 1000;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   7. WEATHER DETAILS
+   ========================================= */
+
+.result-details {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.weather-location {
+    color: var(--ink);
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 1000;
+    letter-spacing: -1.5px;
+}
+
+.live-sticker {
+    display: inline-block;
+    padding: 6px 11px;
+
+    color: #286b35;
+    background: #d9f5d5;
+
+    border: 1.5px solid #286b35;
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 1000;
+    transform: rotate(3deg);
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 12px 0;
+}
+
+.temperature-group,
+.condition-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.temperature-icon {
+    font-size: 26px;
+}
+
+.temperature {
+    color: var(--ink);
+    font-size: clamp(36px, 5vw, 53px);
+    font-weight: 1000;
+    letter-spacing: -3px;
+}
+
+.condition-icon {
+    font-size: 32px;
+}
+
+.condition-name {
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.feels-like {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* Weather statistics */
+
+.weather-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.weather-stat {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 4px 9px;
+
+    padding: 12px;
+
+    background: #f0e6fb;
+    border: 1.5px solid #d4bde9;
+    border-radius: 11px;
+
+    transform: rotate(-1deg);
+}
+
+.weather-stat:nth-child(2) {
+    background: #fff0bd;
+    border-color: #e8d27b;
+    transform: rotate(1deg);
+}
+
+.stat-icon {
+    grid-row: span 2;
+    font-size: 24px;
+}
+
+.stat-label {
+    color: var(--purple-dark);
+    font-size: 9px;
+    font-weight: 1000;
+    letter-spacing: 0.6px;
+}
+
+.stat-value {
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 1000;
+}
+
+
+/* =========================================
+   8. CHARACTER PERSONALITY
+   ========================================= */
+
+#character-content {
+    position: relative;
+    margin-top: 22px;
+}
+
+.character-label {
+    display: inline-block;
+    margin-bottom: 10px;
+
+    color: var(--purple-dark);
+    font-size: 11px;
+    font-weight: 1000;
+    letter-spacing: 1.1px;
+}
+
+.character-personality {
+    margin: 0 0 13px;
+
+    color: #68449a;
+    font-size: clamp(17px, 2vw, 21px);
+    font-weight: 900;
+    line-height: 1.4;
+}
+
+.character-quote {
+    position: relative;
+    margin-top: 14px;
+    padding: 17px 19px;
+
+    color: var(--ink);
+    background: #d9baff;
+
+    border: 2px solid #b18cde;
+    border-radius: 8px 18px 8px 18px;
+
+    font-size: clamp(15px, 1.7vw, 18px);
+    font-weight: 900;
+    line-height: 1.55;
+
+    box-shadow: 3px 4px 0 rgba(67, 39, 100, 0.15);
+
+    transform: rotate(-1deg);
+}
+
+.character-quote::before {
+    content: "“";
+    position: absolute;
+    top: -17px;
+    left: 9px;
+
+    color: var(--purple-dark);
+    font-size: 45px;
+    font-weight: 1000;
+}
+
+.character-emojis {
+    margin-top: 19px;
+    text-align: center;
+
+    font-size: 30px;
+    letter-spacing: 8px;
+    animation: emojiAppear 0.5s ease both;
+}
+
+
+/* =========================================
+   9. RESULT DECORATIONS
+   ========================================= */
+
+.result-star {
+    position: absolute;
+    z-index: 3;
+
+    color: var(--purple-dark);
+    font-size: 43px;
+    font-weight: 1000;
+    pointer-events: none;
+}
+
+.star-one {
+    top: 35%;
+    right: 15px;
+    transform: rotate(15deg);
+}
+
+.star-two {
+    bottom: 12%;
+    left: 45%;
+    color: #d9a928;
+    transform: rotate(-10deg);
+}
+
+
+/* =========================================
+   10. BOTTOM ACTIONS
+   ========================================= */
+
+.result-actions {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+
+    margin: 25px 0 5px;
+    padding: 0 15px;
+}
+
+.mood-sticker {
+    display: inline-block;
+    padding: 10px 15px;
+
+    color: var(--ink);
+    background: var(--yellow);
+
+    border: 2px solid var(--ink);
+    border-radius: 7px;
+    box-shadow: 3px 4px 0 var(--ink);
+
+    font-size: 14px;
+    font-weight: 1000;
+    transform: rotate(-3deg);
+}
+
+.mood-sticker strong {
+    color: var(--purple-dark);
+}
+
+.result-actions button {
+    padding: 13px 22px;
+
+    color: white;
+    background: var(--purple);
+
+    border: 2px solid var(--ink);
+    border-radius: 30px;
+    box-shadow: 4px 5px 0 var(--ink);
+
+    font-size: 13px;
+    font-weight: 1000;
+    letter-spacing: 0.5px;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.result-actions button:hover {
+    transform: translate(-2px, -3px) rotate(1deg);
+    box-shadow: 6px 7px 0 var(--ink);
+}
+
+.result-actions button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 2px 0 var(--ink);
+}
+
+.sunglasses-sticker {
+    font-size: 48px;
+    transform: rotate(-12deg);
+}
+
+
+/* =========================================
+   11. FOOTER
+   ========================================= */
+
+footer {
+    margin-top: 40px;
+    padding-top: 18px;
+
+    border-top: 2px dashed rgba(73, 32, 128, 0.35);
+
+    color: var(--purple-dark);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+}
+
+footer p + p {
+    margin-top: 7px;
+    color: #75658b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+footer a {
+    color: var(--purple-dark);
+    font-weight: 1000;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+
+/* =========================================
+   12. ANIMATIONS
+   ========================================= */
+
+@keyframes resultPop {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes mascotAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.75) rotate(-8deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes emojiAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================
+   13. ACCESSIBILITY
+   ========================================= */
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid #e4b800;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   14. TABLET RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 850px) {
+
+    .scrapbook {
+        padding: 25px 23px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 0.75fr;
+        gap: 10px;
+    }
+
+    .hero-title h1 {
+        font-size: clamp(48px, 8vw, 75px);
+    }
+
+    .hero-mascot {
+        min-height: 220px;
+    }
+
+    .result-paper {
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 22px;
+        padding: 28px 22px;
+    }
+
+    .polaroid-picture,
+    .polaroid-picture img {
+        height: 210px;
+        min-height: 210px;
+    }
+}
+
+
+/* =========================================
+   15. MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 10px;
+    }
+
+    .scrapbook {
+        padding: 20px 15px;
+        border-width: 3px;
+        border-radius: 17px;
+        box-shadow: 6px 7px 0 rgba(44, 25, 68, 0.3);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 5px 5px 20px;
+        text-align: center;
+    }
+
+    .hero-title h1 {
+        align-items: center;
+        font-size: clamp(55px, 15vw, 78px);
+        letter-spacing: -4px;
+    }
+
+    .hero-title h1 span {
+        margin-left: 0;
+    }
+
+    .hero-small {
+        font-size: 9px;
+    }
+
+    .hero-tagline {
+        margin-top: 22px;
+        font-size: 11px;
+    }
+
+    .crown {
+        left: 5%;
+        top: -20px;
+        font-size: 45px;
+    }
+
+    .hero-mascot {
+        width: 78%;
+        min-height: 220px;
+        margin: 0 auto;
+    }
+
+    .hero-mascot img {
+        max-height: 210px;
+    }
+
+    .search-area {
+        margin-top: 5px;
+    }
+
+    .search-section {
+        flex-wrap: wrap;
+        padding: 12px;
+        transform: none;
+    }
+
+    .search-section input {
+        width: calc(100% - 50px);
+        font-size: 17px;
+    }
+
+    .search-section button {
+        width: 100%;
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .result-paper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 30px 19px;
+        transform: none;
+    }
+
+    .character-polaroid {
+        width: 85%;
+        max-width: 320px;
+        margin: 10px auto 0;
+    }
+
+    .polaroid-picture,
+    .polaroid-picture img {
+        height: 245px;
+        min-height: 245px;
+    }
+
+    .result-details {
+        padding: 0 4px;
+    }
+
+    .weather-header {
+        justify-content: space-between;
+    }
+
+    .weather-location {
+        font-size: 27px;
+    }
+
+    .weather-main {
+        gap: 12px;
+    }
+
+    .temperature {
+        font-size: 43px;
+    }
+
+    .condition-name {
+        font-size: 16px;
+    }
+
+    .weather-stats {
+        gap: 8px;
+    }
+
+    .weather-stat {
+        padding: 9px;
+    }
+
+    .stat-label {
+        font-size: 8px;
+    }
+
+    .stat-value {
+        font-size: 15px;
+    }
+
+    .character-personality {
+        font-size: 17px;
+    }
+
+    .character-quote {
+        font-size: 15px;
+        padding: 17px;
+    }
+
+    .result-star {
+        font-size: 30px;
+    }
+
+    .result-actions {
+        justify-content: center;
+        gap: 18px;
+        padding: 0 5px;
+    }
+
+    .mood-sticker {
+        font-size: 12px;
+    }
+
+    .result-actions button {
+        order: 3;
+        width: 85%;
+    }
+
+    .sunglasses-sticker {
+        font-size: 38px;
+    }
+
+    footer {
+        margin-top: 28px;
+    }
+}
+
+
+/* =========================================
+   16. REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   DAY / NIGHT TOGGLE
+   ========================================= */
+
+.theme-toggle {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    z-index: 10;
+
+    width: 48px;
+    height: 48px;
+
+    background: var(--yellow);
+    color: var(--ink);
+
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: 3px 4px 0 var(--ink);
+
+    font-size: 22px;
+    transition: transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(18deg) scale(1.1);
+}
+
+.theme-toggle:active {
+    transform: scale(0.92);
+}
+
+/* =========================================
+   NIGHT THEME
+   ========================================= */
+
+body.night-theme {
+    --purple: #a77ae8;
+    --purple-dark: #d7baff;
+    --purple-light: #8053bd;
+    --lavender: #302044;
+    --lavender-pale: #241832;
+    --paper: #30283b;
+    --paper-dark: #40334e;
+    --ink: #f7edff;
+    --yellow: #ffe36b;
+    --pink: #704c83;
+    --muted: #c4b1d5;
+    --outline: 3px solid #171020;
+    --hard-shadow: 7px 8px 0 #171020;
+
+    background-color: #1c1329;
+
+    background-image:
+        radial-gradient(ellipse at 15% 20%, #493263 0, transparent 38%),
+        radial-gradient(ellipse at 85% 70%, #302044 0, transparent 42%),
+        repeating-linear-gradient(
+            45deg,
+            rgba(255,255,255,0.025) 0 2px,
+            transparent 2px 7px
+        );
+}
+
+body.night-theme .scrapbook {
+    background:
+        radial-gradient(ellipse at 4% 12%, #67468e 0 9%, transparent 10%),
+        radial-gradient(ellipse at 97% 25%, #50366f 0 10%, transparent 11%),
+        radial-gradient(ellipse at 8% 88%, #67468e 0 12%, transparent 13%),
+        radial-gradient(ellipse at 92% 92%, #50366f 0 12%, transparent 13%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,0.025) 0 1px,
+            transparent 1px 4px
+        ),
+        #302044;
+
+    border-color: #130d1c;
+    box-shadow: 12px 13px 0 rgba(0,0,0,0.45);
+}
+
+body.night-theme .scrapbook::before {
+    opacity: 0.22;
+}
+
+body.night-theme .hero-title h1 {
+    color: #fff4ff;
+    text-shadow:
+        3px 3px 0 #130d1c,
+        6px 7px 0 rgba(0,0,0,0.35);
+}
+
+body.night-theme .hero-title h1 span {
+    color: #c7a1ff;
+}
+
+body.night-theme .hero-tagline,
+body.night-theme .search-section,
+body.night-theme .result-paper,
+body.night-theme .character-polaroid {
+    background: #3b3049;
+    border-color: #77618c;
+    color: #fff4ff;
+}
+
+body.night-theme .search-section input,
+body.night-theme .weather-location,
+body.night-theme .temperature,
+body.night-theme .condition-name,
+body.night-theme .character-polaroid h2,
+body.night-theme .character-quote {
+    color: #fff4ff;
+}
+
+body.night-theme .search-section input::placeholder {
+    color: #bba8ce;
+}
+
+body.night-theme .weather-stat {
+    background: #4a365d;
+    border-color: #80649c;
+}
+
+body.night-theme .weather-stat:nth-child(2) {
+    background: #59452f;
+    border-color: #a88b50;
+}
+
+body.night-theme .stat-label,
+body.night-theme .character-label,
+body.night-theme .character-personality {
+    color: #d5baff;
+}
+
+body.night-theme .character-quote {
+    background: #60467e;
+    border-color: #9975c0;
+}
+
+body.night-theme .feels-like,
+body.night-theme footer,
+body.night-theme footer p + p {
+    color: #d1bde5;
+}
+
+body.night-theme footer {
+    border-color: rgba(215,186,255,0.35);
+}
+
+body.night-theme footer a {
+    color: #e2caff;
+}
+
+body.night-theme .weather-header .live-sticker {
+    color: #d8ffd4;
+    background: #285337;
+    border-color: #8bcf91;
+}
+
+body.night-theme .theme-toggle {
+    background: #4b3269;
+    color: #fff;
+}

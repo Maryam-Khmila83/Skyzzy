@@ -1,0 +1,230 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "weather-mood",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        144
+      ],
+      "id": "c0ec17e0-e97d-46e2-bf0a-060e9f89b174",
+      "name": "Webhook",
+      "webhookId": "bbcac7cf-430a-4930-9090-9ed1dd8a66b6"
+    },
+    {
+      "parameters": {
+        "url": "https://geocoding-api.open-meteo.com/v1/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "=name",
+              "value": "={{ $json.body.city }}"
+            },
+            {
+              "name": "count",
+              "value": "1"
+            },
+            {
+              "name": "language",
+              "value": "en"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        16
+      ],
+      "id": "8ca5d539-710f-4228-87ef-68e91c69bce5",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "latitude",
+              "value": "={{ $json.results[0].latitude }}"
+            },
+            {
+              "name": "longitude",
+              "value": "={{ $json.results[0].longitude }}"
+            },
+            {
+              "name": "current",
+              "value": "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m"
+            },
+            {
+              "name": "timezone",
+              "value": "auto"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        416,
+        16
+      ],
+      "id": "47654870-0f4d-4016-82f7-99c6e8781879",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst weather = $input.first().json;\nconst current = weather.current;\n\n// 1. Extract actual weather measurements\nconst temperature = current.temperature_2m;\nconst weatherCode = current.weather_code;\nconst windSpeed = current.wind_speed_10m;\nconst humidity = current.relative_humidity_2m;\nconst feelsLike = current.apparent_temperature;\n\n// 2. Translate the WMO weather code into a readable condition\nlet weatherCondition;\n\nif (weatherCode === 0) {\n  weatherCondition = \"Clear sky\";\n} else if ([1, 2].includes(weatherCode)) {\n  weatherCondition = \"Mainly clear or partly cloudy\";\n} else if (weatherCode === 3) {\n  weatherCondition = \"Overcast\";\n} else if ([45, 48].includes(weatherCode)) {\n  weatherCondition = \"Fog\";\n} else if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(weatherCode)) {\n  weatherCondition = \"Rain\";\n} else if ([71, 73, 75, 77, 85, 86].includes(weatherCode)) {\n  weatherCondition = \"Snow\";\n} else if ([95, 96, 99].includes(weatherCode)) {\n  weatherCondition = \"Thunderstorm\";\n} else {\n  weatherCondition = \"Unknown weather condition\";\n}\n\n// 3. Assign a personality category using deterministic rules\nlet moodCategory;\n\nif ([95, 96, 99].includes(weatherCode)) {\n  moodCategory = \"Thunderstorm\";\n} else if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(weatherCode)) {\n  moodCategory = \"Rain\";\n} else if ([71, 73, 75, 77, 85, 86].includes(weatherCode)) {\n  moodCategory = \"Snow\";\n} else if ([45, 48].includes(weatherCode)) {\n  moodCategory = \"Fog\";\n} else if (temperature >= 32) {\n  moodCategory = \"Heat\";\n} else if (windSpeed >= 35) {\n  moodCategory = \"Wind\";\n} else if (weatherCode === 0) {\n  moodCategory = \"Sunny\";\n} else {\n  moodCategory = \"Cloudy\";\n}\n\n// 4. Prepare instructions for the LLM\nconst prompt = `\nYou are the creative personality generator for an application called Weather Mood.\n\nTurn the actual weather into a funny fictional character.\n\nWeather information:\n- Temperature: ${temperature} °C\n- Feels like: ${feelsLike} °C\n- Condition: ${weatherCondition}\n- Humidity: ${humidity}%\n- Wind speed: ${windSpeed} km/h\n- Personality category: ${moodCategory}\n\nYour task:\n1. Give the weather character a funny name.\n2. Describe its personality in one short sentence.\n3. Write one original, funny quote in its voice.\n4. Choose exactly 3 matching emojis.\n\n\nHumor rules:\n- Use sarcastic one-liners, savage observations, absurd complaints,\n  unexpected punchlines and relatable everyday situations.\n- Make the weather character sound like a dramatic, annoying,\n  overconfident or completely unhinged internet personality.\n- Roast the situation, not the user.\n- Prefer short punchlines over long sentences.\n- Be genuinely funny, not inspirational.\n- Avoid generic or repetitive phrases.\n- Make the character match the actual weather.\n- Never invent or modify the weather measurements.\n\nSTRICTLY FORBIDDEN:\n- Motivational quotes.\n- Life lessons or positive messages.\n- Emotional support or encouragement.\n- Philosophical statements.\n- Hashtags.\n- Generic phrases such as \"I'm here to make your day...\"\n- Repeating the weather description without making a joke.\n\nComedy direction:\n\nEvery character must have:\n1. A ridiculous attitude.\n2. A specific absurd situation.\n3. A punchline with an unexpected twist.\n\nThe quote must sound like a sarcastic meme or a comedy roast,\nnot a normal conversation.\n\nExamples of the desired level:\n\nCloudy:\n\"I've been covering the sun for 6 hours. Management says I'm doing great.\"\n\nRain:\n\"Nice outfit. Would be a shame if something happened to it. Anyway, here's 40mm of rain.\"\n\nSunny:\n\"Local star refuses to dim. Residents advised to wear sunglasses and mind their business.\"\n\nWind:\n\"I stole your hat. Consider it a networking opportunity.\"\n\nHeat:\n\"Electricity bills are up, but at least I'm providing free oven services.\"\n\nDo not copy these examples. Invent new jokes.\n\nThese examples define the humor style. Do not copy them.\nCreate a new original punchline every time.\n\nImportant: The quote must be the funniest part of the response.\nIt should sound like something someone would screenshot and share\nwith friends. Prioritize humor over clever descriptions.\n\nReturn ONLY valid JSON using exactly these fields:\n{\n  \"character_name\": \"string\",\n  \"personality\": \"string\",\n  \"quote\": \"string\",\n  \"emojis\": [\"emoji1\", \"emoji2\", \"emoji3\"]\n}\n\nRequirements:\n- character_name: creative and funny, maximum 3 words.\n- personality: one short, entertaining sentence.\n- quote: one sarcastic punchline, maximum 20 words.\n- emojis: exactly 3 valid emojis.\n- Never put ordinary words inside the emojis array.\n- Never add hashtags.\n- Never include Markdown or explanations.\n`;\n\n// 5. Send weather data and prompt to the next node\nreturn [\n  {\n    json: {\n      temperature,\n      feelsLike,\n      humidity,\n      windSpeed,\n      weatherCode,\n      weatherCondition,\n      moodCategory,\n      weatherTime: current.time,\n      prompt\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        592,
+        16
+      ],
+      "id": "65183013-cf36-43d4-a0df-a6b06010e50f",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  model: \"qwen2.5:3b\",\n  prompt: $json.prompt,\n  stream: false,\n  format: \"json\"\n} }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        624,
+        224
+      ],
+      "id": "08ebbf86-39ab-4a43-a1af-f4e5212f4488",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// 1. Get the response generated by Ollama\nconst llmResponse = $input.first().json.response;\n\n// 2. Get the original weather data\nconst weather = $(\"Code in JavaScript\").first().json;\n\n// 3. Get the city entered by the user\nconst webhook = $(\"Webhook\").first().json;\nconst city = webhook.body.city;\n\n// 4. Parse the LLM response\nlet character;\n\ntry {\n  character = JSON.parse(llmResponse);\n} catch (error) {\n  throw new Error(\"The LLM returned invalid JSON.\");\n}\n\n// 5. Validate the character name\nlet characterName = character.character_name;\n\nif (\n  typeof characterName !== \"string\" ||\n  characterName.trim() === \"\" ||\n  characterName.trim().split(/\\s+/).length > 3\n) {\n  characterName = \"Weather Drama\";\n}\n\n// 6. Validate the personality\nlet personality = character.personality;\n\nif (\n  typeof personality !== \"string\" ||\n  personality.trim() === \"\"\n) {\n  personality = \"A weather character having a very dramatic day.\";\n}\n\n// 7. Validate the quote\nlet quote = character.quote;\n\nif (\n  typeof quote !== \"string\" ||\n  quote.trim() === \"\" ||\n  quote.trim().split(/\\s+/).length > 20\n) {\n  quote = \"Even the weather has decided to be difficult today.\";\n}\n\n// 8. Validate emojis against an approved list\nconst allowedEmojis = new Set([\n  \"☀️\", \"🌤️\", \"🌥️\", \"☁️\", \"🌧️\",\n  \"🌦️\", \"⛈️\", \"🌩️\", \"❄️\", \"🌨️\",\n  \"🌫️\", \"💨\", \"🌪️\", \"🥵\", \"😎\",\n  \"👀\", \"🤷‍♂️\", \"😭\", \"😡\", \"💀\",\n  \"🫠\", \"🙄\", \"😂\", \"😤\", \"🌀\"\n]);\n\nconst categoryEmojis = {\n  Sunny: [\"☀️\", \"😎\", \"👀\"],\n  Cloudy: [\"☁️\", \"🙄\", \"💀\"],\n  Rain: [\"🌧️\", \"😭\", \"☂️\"],\n  Snow: [\"❄️\", \"🌨️\", \"🥶\"],\n  Fog: [\"🌫️\", \"👀\", \"🌀\"],\n  Wind: [\"💨\", \"🌪️\", \"😵\"],\n  Heat: [\"🥵\", \"☀️\", \"🫠\"],\n  Thunderstorm: [\"⛈️\", \"🌩️\", \"😡\"]\n};\n\nlet emojis = [];\n\nif (Array.isArray(character.emojis)) {\n  emojis = character.emojis.filter(\n    (emoji, index, array) =>\n      typeof emoji === \"string\" &&\n      allowedEmojis.has(emoji) &&\n      array.indexOf(emoji) === index\n  );\n}\n\nif (emojis.length !== 3) {\n  emojis =\n    categoryEmojis[weather.moodCategory] ||\n    categoryEmojis.Cloudy;\n}\n\n// 9. Return the clean final response\nreturn [\n  {\n    json: {\n      city,\n      temperature: weather.temperature,\n      feelsLike: weather.feelsLike,\n      humidity: weather.humidity,\n      windSpeed: weather.windSpeed,\n      weatherCondition: weather.weatherCondition,\n      moodCategory: weather.moodCategory,\n      weatherTime: weather.weatherTime,\n      weatherCode: weather.weatherCode,\n\n      character_name: characterName,\n      personality,\n      quote,\n      emojis\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        848,
+        224
+      ],
+      "id": "318a52f2-ecc6-4404-a5e6-dc8b18495428",
+      "name": "Parse LLM Response"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1072,
+        224
+      ],
+      "id": "e16bb940-63d6-4ac7-adaf-eea33e92f87a",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Parse LLM Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse LLM Response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "beeda4f8-9260-45ae-b0c3-9dad352ea647",
+  "meta": {
+    "instanceId": "e6efd4bc73afe99c7979e9c3ee4513d34024bf37defa97c4eb2d09717825c324"
+  },
+  "nodeGroups": [],
+  "id": "NyPTy6lwXqapuUAo",
+  "tags": []
+}

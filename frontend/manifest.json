@@ -1,0 +1,26 @@
+
+{
+    "id": "./",
+    "name": "Skyzzy — Weather Mood",
+    "short_name": "Skyzzy",
+    "description": "Real weather. Fake attitude. Zero chill.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#e9d9ff",
+    "theme_color": "#c8a9f2",
+    "categories": ["weather", "entertainment"],
+    "icons": [
+        {
+            "src": "icons/app-icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/app-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
