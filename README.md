@@ -49,7 +49,7 @@ Skyzzy follows a workflow-driven architecture connecting the frontend, weather s
 
 ## 🎥 LinkedIn Demo Video
 
-(YOUR_LINKEDIN_DEMO_URL)
+(https://lnkd.in/p/e-p-Rn3J)
 
 ## 📁 Project Structure
 
